@@ -1,0 +1,33 @@
+{
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy:s3": "npm run build && aws s3 sync dist/ s3://your-bucket-name --delete",
+    "deploy:amplify": "amplify publish",
+    "deploy:setup": "echo 'Choose your deployment method: 1) S3 2) Amplify 3) Manual'"
+  },
+  "amplify": {
+    "version": "1",
+    "frontend": {
+      "phases": {
+        "preBuild": {
+          "commands": [
+            "npm install"
+          ]
+        },
+        "build": {
+          "commands": [
+            "npm run build"
+          ]
+        }
+      },
+      "artifacts": {
+        "baseDirectory": "dist",
+        "files": [
+          "**/*"
+        ]
+      }
+    }
+  }
+}
